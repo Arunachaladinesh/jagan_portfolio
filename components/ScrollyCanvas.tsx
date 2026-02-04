@@ -74,8 +74,13 @@ export default function ScrollyCanvas() {
     if (!ctx) return;
 
     const handleResize = () => {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
+      // Use device pixel ratio for sharp rendering on Retina displays
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = window.innerWidth * dpr;
+      canvas.height = window.innerHeight * dpr;
+      canvas.style.width = `${window.innerWidth}px`;
+      canvas.style.height = `${window.innerHeight}px`;
+      ctx.scale(dpr, dpr);
     };
 
     handleResize();
@@ -87,11 +92,15 @@ export default function ScrollyCanvas() {
 
       if (!img) return;
 
+      // Clear with DPR-scaled dimensions
       ctx.fillStyle = "#0a0a0a";
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
+      // Use viewport dimensions for drawing (canvas context is already scaled)
+      const viewWidth = window.innerWidth;
+      const viewHeight = window.innerHeight;
       const imgRatio = img.width / img.height;
-      const canvasRatio = canvas.width / canvas.height;
+      const canvasRatio = viewWidth / viewHeight;
 
       let drawWidth: number;
       let drawHeight: number;
@@ -99,14 +108,14 @@ export default function ScrollyCanvas() {
       let offsetY: number;
 
       if (canvasRatio > imgRatio) {
-        drawWidth = canvas.width;
-        drawHeight = canvas.width / imgRatio;
+        drawWidth = viewWidth;
+        drawHeight = viewWidth / imgRatio;
         offsetX = 0;
-        offsetY = (canvas.height - drawHeight) / 2;
+        offsetY = (viewHeight - drawHeight) / 2;
       } else {
-        drawHeight = canvas.height;
-        drawWidth = canvas.height * imgRatio;
-        offsetX = (canvas.width - drawWidth) / 2;
+        drawHeight = viewHeight;
+        drawWidth = viewHeight * imgRatio;
+        offsetX = (viewWidth - drawWidth) / 2;
         offsetY = 0;
       }
 
@@ -116,8 +125,10 @@ export default function ScrollyCanvas() {
     // Initial draw
     if (images[0]) {
       const img = images[0];
+      const viewWidth = window.innerWidth;
+      const viewHeight = window.innerHeight;
       const imgRatio = img.width / img.height;
-      const canvasRatio = canvas.width / canvas.height;
+      const canvasRatio = viewWidth / viewHeight;
 
       let drawWidth: number;
       let drawHeight: number;
@@ -125,14 +136,14 @@ export default function ScrollyCanvas() {
       let offsetY: number;
 
       if (canvasRatio > imgRatio) {
-        drawWidth = canvas.width;
-        drawHeight = canvas.width / imgRatio;
+        drawWidth = viewWidth;
+        drawHeight = viewWidth / imgRatio;
         offsetX = 0;
-        offsetY = (canvas.height - drawHeight) / 2;
+        offsetY = (viewHeight - drawHeight) / 2;
       } else {
-        drawHeight = canvas.height;
-        drawWidth = canvas.height * imgRatio;
-        offsetX = (canvas.width - drawWidth) / 2;
+        drawHeight = viewHeight;
+        drawWidth = viewHeight * imgRatio;
+        offsetX = (viewWidth - drawWidth) / 2;
         offsetY = 0;
       }
 
@@ -273,7 +284,8 @@ export default function ScrollyCanvas() {
         {/* Canvas with subtle blur to mask low-res artifacts */}
         <motion.canvas
           ref={canvasRef}
-          className="h-full w-full filter blur-[0.5px]"
+          className="h-full w-full"
+          style={{ imageRendering: "auto" }}
           initial={{ opacity: 0, scale: 1.1 }}
           animate={{
             opacity: isLoading ? 0 : 1,
