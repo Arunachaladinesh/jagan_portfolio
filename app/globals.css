@@ -3,14 +3,51 @@
 @tailwind utilities;
 
 :root {
-  --background: #0a0a0a;
-  --background-secondary: #121212;
-  --foreground: #ffffff;
-  --primary: #8b5cf6;
-  --primary-light: #a78bfa;
-  --accent-cyan: #06b6d4;
-  --accent-pink: #ec4899;
-  --accent-orange: #f97316;
+  /* Refined color palette - Premium 2-Color Theme */
+  --background: #050505;
+  --background-secondary: #0a0a0a;
+  --foreground: #ffffff; /* Pure White for maximum contrast */
+  --foreground-secondary: rgba(255, 255, 255, 0.7);
+  --foreground-tertiary: rgba(255, 255, 255, 0.5);
+
+  /* Electric Blue Accent - Premium Tech Feel */
+  --primary: #3b82f6;
+  --primary-light: #60a5fa;
+  --primary-dark: #2563eb;
+
+  /* Neutralize other accents to maintain strict 2-color theme */
+  --accent-cyan: #3b82f6; /* Maps to primary */
+  --accent-pink: #ffffff; /* Maps to white for contrast or #3b82f6 if needed as accent */
+  --accent-orange: #3b82f6; /* Maps to primary */
+
+  /* Typography scale */
+  --heading-xxl: clamp(4rem, 12vw, 12rem);
+  --heading-xl: clamp(3rem, 8vw, 8rem);
+  --heading-lg: clamp(2rem, 5vw, 4rem);
+  --body-lg: clamp(1rem, 2vw, 1.25rem);
+  --body-md: 1rem;
+  --body-sm: 0.875rem;
+  --body-xs: 0.75rem;
+
+  /* Letter spacing */
+  --tracking-tight: -0.02em;
+  --tracking-wide: 0.15em;
+  --tracking-ultra: 0.3em;
+
+  /* Spacing scale (8px base) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2rem;
+  --space-6: 3rem;
+  --space-7: 4rem;
+  --space-8: 6rem;
+  --space-9: 8rem;
+
+  /* Animation timing */
+  --ease-smooth: cubic-bezier(0.25, 0.4, 0.25, 1);
+  --ease-expo: cubic-bezier(0.19, 1, 0.22, 1);
 }
 
 * {
@@ -56,12 +93,12 @@ body::before {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, var(--primary), var(--accent-pink));
+  background: var(--primary);
   border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(180deg, var(--accent-cyan), var(--primary));
+  background: var(--primary-light);
 }
 
 /* Selection */
@@ -91,21 +128,7 @@ body::before {
     position: absolute;
     inset: -1px;
     border-radius: inherit;
-    padding: 1px;
-    background: linear-gradient(
-      135deg,
-      rgba(139, 92, 246, 0) 0%,
-      rgba(139, 92, 246, 0) 50%,
-      rgba(139, 92, 246, 0) 100%
-    );
-    -webkit-mask:
-      linear-gradient(#fff 0 0) content-box,
-      linear-gradient(#fff 0 0);
-    mask:
-      linear-gradient(#fff 0 0) content-box,
-      linear-gradient(#fff 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
+    border: 1px solid rgba(139, 92, 246, 0.2);
     opacity: 0;
     transition: opacity 0.5s ease;
   }
@@ -120,36 +143,23 @@ body::before {
   }
 
   .glass-card-hover:hover::before {
-    background: linear-gradient(
-      135deg,
-      rgba(139, 92, 246, 0.5) 0%,
-      rgba(6, 182, 212, 0.3) 50%,
-      rgba(236, 72, 153, 0.5) 100%
-    );
+    border-color: var(--primary-light);
     opacity: 1;
+    box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
   }
 
   .text-gradient {
-    background: linear-gradient(135deg, #8b5cf6 0%, #06b6d4 50%, #ec4899 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+    color: var(--primary-light);
   }
 
   .text-gradient-hover {
-    background: linear-gradient(135deg, #ec4899 0%, #8b5cf6 50%, #06b6d4 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+    color: var(--primary-light);
+    transition: color 0.3s ease;
   }
 
   .text-gradient-animated {
-    background: linear-gradient(90deg, #8b5cf6, #06b6d4, #ec4899, #8b5cf6);
-    background-size: 300% 100%;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    animation: gradient-shift 5s linear infinite;
+    color: var(--primary);
+    /* Removed animated gradient for solid style */
   }
 
   @keyframes gradient-shift {
@@ -163,31 +173,25 @@ body::before {
 
   .glow-text {
     text-shadow:
-      0 0 20px rgba(139, 92, 246, 0.5),
-      0 0 40px rgba(139, 92, 246, 0.3),
-      0 0 60px rgba(139, 92, 246, 0.1);
+      0 0 20px rgba(59, 130, 246, 0.5),
+      0 0 40px rgba(59, 130, 246, 0.3);
   }
 
   .btn-primary {
     @apply relative px-8 py-4 rounded-full font-medium overflow-hidden;
-    background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+    background: var(--primary);
+    color: white;
     transition: all 0.4s cubic-bezier(0.25, 0.4, 0.25, 1);
   }
 
-  .btn-primary::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(135deg, #a78bfa 0%, #8b5cf6 100%);
-    opacity: 0;
-    transition: opacity 0.4s ease;
-  }
+  /* Flattened button, removing gradient overlay */
 
   .btn-primary:hover {
-    transform: scale(1.05) translateY(-2px);
+    transform: translateY(-2px);
+    background: var(--primary-light);
     box-shadow:
-      0 0 30px rgba(139, 92, 246, 0.5),
-      0 10px 40px rgba(139, 92, 246, 0.3);
+      0 0 30px rgba(59, 130, 246, 0.4),
+      0 10px 20px rgba(59, 130, 246, 0.2);
   }
 
   .btn-primary:hover::before {
@@ -225,7 +229,7 @@ body::before {
     left: 0;
     width: 100%;
     height: 1px;
-    background: linear-gradient(90deg, var(--primary), var(--accent-cyan));
+    background: var(--primary);
     transform: scaleX(0);
     transform-origin: right;
     transition: transform 0.4s cubic-bezier(0.25, 0.4, 0.25, 1);
@@ -253,6 +257,8 @@ body::before {
 
   /* Shimmer effect for loading states */
   .shimmer {
+    background: rgba(255, 255, 255, 0.05); /* Solid fallback */
+    /* Shimmer effect can remain as it's functional/loading, but making it subtler if needed */
     background: linear-gradient(
       90deg,
       rgba(255, 255, 255, 0) 0%,
@@ -303,5 +309,57 @@ body::before {
   p {
     @apply text-base text-white/60 md:text-lg;
     line-height: 1.7;
+  }
+}
+
+/* Focus states for accessibility */
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+*:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* Interactive elements focus enhancement */
+button:focus-visible,
+a:focus-visible,
+[role="button"]:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 4px;
+  box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.2);
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  /* Disable scroll-based transforms */
+  .parallax,
+  [data-parallax] {
+    transform: none !important;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  :root {
+    --foreground: #ffffff;
+    --foreground-secondary: rgba(255, 255, 255, 0.8);
+    --foreground-tertiary: rgba(255, 255, 255, 0.6);
+  }
+
+  .glass-card,
+  .glass-card-hover {
+    border-color: rgba(255, 255, 255, 0.3);
   }
 }

@@ -9,23 +9,22 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Jagan | Creative Developer",
+  title: "Jagan | Visual Storyteller",
   description:
-    "Creative Developer crafting digital experiences that bridge design and engineering. Specializing in modern web technologies and immersive interactions.",
+    "Professional Photographer and Junior Filmmaker capturing moments and crafting visual stories. Specializing in portrait photography, short films, and cinematic narratives.",
   keywords: [
-    "Creative Developer",
-    "Frontend Developer",
-    "Next.js",
-    "React",
-    "TypeScript",
-    "Web Developer",
-    "Portfolio",
+    "Photographer",
+    "Filmmaker",
+    "Portrait Photography",
+    "Short Films",
+    "Visual Storytelling",
+    "Cinematography",
+    "India",
   ],
   authors: [{ name: "Jagan" }],
   openGraph: {
-    title: "Jagan | Creative Developer",
-    description:
-      "Crafting digital experiences that bridge design and engineering",
+    title: "Jagan | Visual Storyteller",
+    description: "Professional Photography • Short Films & Visual Narrative",
     type: "website",
   },
 };

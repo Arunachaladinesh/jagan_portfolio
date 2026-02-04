@@ -9,22 +9,23 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        background: "#0a0a0a",
-        "background-secondary": "#121212",
+        background: "#050505",
+        "background-secondary": "#0a0a0a",
         foreground: "#ffffff",
         primary: {
-          DEFAULT: "#8B5CF6",
-          light: "#A78BFA",
-          dark: "#7C3AED",
+          DEFAULT: "#3b82f6", // Electric Blue
+          light: "#60a5fa",
+          dark: "#2563eb",
         },
         accent: {
-          cyan: "#06B6D4",
-          pink: "#EC4899",
-          orange: "#F97316",
+          cyan: "#3b82f6", // Mapped to primary
+          pink: "#ffffff", // Mapped to white
+          orange: "#3b82f6", // Mapped to primary
+          amber: "#d97706", // Kept specific just in case, but unused in main theme
         },
         glass: {
-          light: "rgba(255, 255, 255, 0.03)",
-          border: "rgba(255, 255, 255, 0.06)",
+          light: "rgba(255, 255, 255, 0.05)",
+          border: "rgba(255, 255, 255, 0.1)",
         },
       },
       fontFamily: {
@@ -67,10 +68,6 @@ const config: Config = {
       transitionTimingFunction: {
         "out-expo": "cubic-bezier(0.19, 1, 0.22, 1)",
         "in-out-expo": "cubic-bezier(0.87, 0, 0.13, 1)",
-      },
-      backgroundImage: {
-        "gradient-radial": "radial-gradient(var(--tw-gradient-stops))",
-        "gradient-conic": "conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))",
       },
     },
   },

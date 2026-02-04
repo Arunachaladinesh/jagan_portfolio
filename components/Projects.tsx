@@ -14,7 +14,7 @@ interface Project {
   title: string;
   category: string;
   description: string;
-  tech: string[];
+  techniques: string[];
   color: string;
   accent: string;
   year: string;
@@ -23,46 +23,46 @@ interface Project {
 const projects: Project[] = [
   {
     id: 1,
-    title: "Neural Interface",
-    category: "Web Application",
+    title: "Golden Hour Series",
+    category: "Portrait Photography",
     description:
-      "AI-powered dashboard for real-time data visualization and analytics with immersive 3D charts and predictive modeling.",
-    tech: ["Next.js", "Three.js", "TensorFlow"],
-    color: "from-violet-500/20 to-purple-600/20",
-    accent: "#8B5CF6",
+      "An intimate collection capturing raw emotion and natural beauty during the magical golden hour. Each frame tells a story of fleeting light and genuine connection.",
+    techniques: ["Natural Light", "35mm", "Color Grading"],
+    color: "from-amber-500/20 to-orange-600/20",
+    accent: "#D97706",
     year: "2024",
   },
   {
     id: 2,
-    title: "Aurora Commerce",
-    category: "E-Commerce Platform",
+    title: "Whispers of the City",
+    category: "Short Film",
     description:
-      "High-performance e-commerce solution with AR product preview, real-time inventory, and seamless checkout experience.",
-    tech: ["React", "Node.js", "Stripe"],
+      "A cinematic exploration of urban solitude and human connection. This 12-minute narrative film captures the poetry hidden in everyday city moments.",
+    techniques: ["Cinematography", "4K", "Narrative"],
     color: "from-cyan-500/20 to-blue-600/20",
     accent: "#06B6D4",
     year: "2024",
   },
   {
     id: 3,
-    title: "Quantum CMS",
-    category: "Content Management",
+    title: "Nature's Canvas",
+    category: "Landscape Photography",
     description:
-      "Headless CMS with AI-assisted content generation, visual page builder, and multi-language support.",
-    tech: ["TypeScript", "GraphQL", "PostgreSQL"],
-    color: "from-pink-500/20 to-rose-600/20",
-    accent: "#EC4899",
+      "A visual journey through untouched wilderness, capturing the grandeur and tranquility of nature. Long exposures and careful composition reveal hidden worlds.",
+    techniques: ["Long Exposure", "Wide Angle", "Dawn Shoots"],
+    color: "from-emerald-500/20 to-teal-600/20",
+    accent: "#10B981",
     year: "2023",
   },
   {
     id: 4,
-    title: "Synapse Mobile",
-    category: "Mobile App",
+    title: "The Last Frame",
+    category: "Documentary Short",
     description:
-      "Cross-platform mobile application for wellness tracking with social features, gamification, and AI coaching.",
-    tech: ["React Native", "Firebase", "Redux"],
-    color: "from-orange-500/20 to-amber-600/20",
-    accent: "#F97316",
+      "An 8-minute documentary following three generations of photographers, exploring how the art of capturing moments has evolved from film to digital.",
+    techniques: ["Documentary", "Interviews", "Archival"],
+    color: "from-pink-500/20 to-rose-600/20",
+    accent: "#EC4899",
     year: "2023",
   },
 ];
@@ -84,7 +84,7 @@ const itemVariants: Variants = {
     opacity: 1,
     y: 0,
     transition: {
-      duration: 1,
+      duration: 1.2,
       ease: [0.25, 0.4, 0.25, 1] as const,
     },
   },
@@ -98,11 +98,11 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
 
-  const rotateX = useSpring(useTransform(mouseY, [-0.5, 0.5], [10, -10]), {
+  const rotateX = useSpring(useTransform(mouseY, [-0.5, 0.5], [6, -6]), {
     stiffness: 300,
     damping: 30,
   });
-  const rotateY = useSpring(useTransform(mouseX, [-0.5, 0.5], [-10, 10]), {
+  const rotateY = useSpring(useTransform(mouseX, [-0.5, 0.5], [-6, 6]), {
     stiffness: 300,
     damping: 30,
   });
@@ -245,12 +245,12 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
 
           {/* Tech stack */}
           <div className="flex flex-wrap gap-2">
-            {project.tech.map((tech) => (
+            {project.techniques.map((technique) => (
               <span
-                key={tech}
+                key={technique}
                 className="rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-medium text-white/50 transition-colors duration-300 group-hover:border-white/20 group-hover:text-white/70"
               >
-                {tech}
+                {technique}
               </span>
             ))}
           </div>
@@ -318,21 +318,20 @@ export default function Projects() {
         >
           <div className="flex items-center gap-6 mb-8">
             <span className="text-xs tracking-[0.3em] text-primary">
-              SELECTED WORK
+              GALLERY
             </span>
             <span className="h-px flex-1 bg-gradient-to-r from-primary/30 to-transparent" />
           </div>
 
           <h2 className="mb-8 text-5xl font-bold md:text-7xl lg:text-8xl">
-            Featured <span className="text-gradient">Projects</span>
+            Featured <span className="text-gradient">Works</span>
           </h2>
 
           <p className="max-w-2xl text-lg text-white/40 md:text-xl">
-            A curated collection of work that showcases my expertise in building
-            <span className="text-white/60"> modern</span>,{" "}
-            <span className="text-white/60">performant</span>, and{" "}
-            <span className="text-white/60">visually stunning</span> digital
-            experiences.
+            A curated collection of work that showcases my passion for
+            <span className="text-white/60"> visual storytelling</span>,{" "}
+            <span className="text-white/60">cinematic photography</span>, and{" "}
+            <span className="text-white/60">compelling narratives</span>.
           </p>
         </motion.div>
 
@@ -359,7 +358,7 @@ export default function Projects() {
         >
           <button className="group relative overflow-hidden rounded-full border border-white/10 bg-white/5 px-10 py-5 font-medium transition-all duration-500 hover:border-primary/50 hover:bg-primary/10">
             <span className="relative z-10 flex items-center gap-3">
-              <span>View All Projects</span>
+              <span>View Full Gallery</span>
               <motion.svg
                 xmlns="http://www.w3.org/2000/svg"
                 className="h-5 w-5"

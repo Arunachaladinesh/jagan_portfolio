@@ -214,7 +214,7 @@ export default function Overlay() {
             className="mb-6"
           >
             <span className="group relative inline-block overflow-hidden rounded-full border border-white/10 bg-white/5 px-6 py-2 text-xs tracking-[0.3em] text-white/60 backdrop-blur-sm">
-              <span className="relative z-10">WELCOME TO MY UNIVERSE</span>
+              <span className="relative z-10">VISUAL STORYTELLER</span>
               <motion.span
                 className="absolute inset-0 bg-gradient-to-r from-primary/20 to-accent-cyan/20"
                 initial={{ x: "-100%" }}
@@ -257,14 +257,14 @@ export default function Overlay() {
             className="flex flex-col items-center gap-4"
           >
             <p className="text-xl font-extralight tracking-[0.2em] text-white/60 md:text-2xl">
-              CREATIVE DEVELOPER
+              PHOTOGRAPHER • FILMMAKER
             </p>
             <div className="flex items-center gap-4 text-sm text-white/40">
-              <span>NEXTJS</span>
+              <span>PORTRAITS</span>
               <span className="h-1 w-1 rounded-full bg-primary" />
-              <span>REACT</span>
+              <span>SHORT FILMS</span>
               <span className="h-1 w-1 rounded-full bg-accent-cyan" />
-              <span>TYPESCRIPT</span>
+              <span>LANDSCAPE</span>
             </div>
           </motion.div>
 
@@ -311,14 +311,14 @@ export default function Overlay() {
               </span>
               <span className="h-px flex-1 bg-gradient-to-r from-accent-cyan/50 to-transparent" />
               <span className="text-xs tracking-[0.3em] text-accent-cyan">
-                WHAT I DO
+                MY CRAFT
               </span>
             </motion.div>
 
             <h2 className="mb-8 text-5xl font-bold leading-[1.1] md:text-7xl lg:text-8xl">
-              I build{" "}
+              I Capture{" "}
               <span className="relative">
-                <span className="text-gradient">digital</span>
+                <span className="text-gradient">Moments</span>
                 <motion.span
                   className="absolute -bottom-2 left-0 h-[3px] w-full bg-gradient-to-r from-primary via-accent-cyan to-primary"
                   initial={{ scaleX: 0 }}
@@ -327,33 +327,29 @@ export default function Overlay() {
                 />
               </span>
               <br />
-              <span className="text-gradient">experiences</span>
+              <span className="text-gradient">& Craft Visual Stories</span>
             </h2>
 
             <p className="max-w-xl text-lg leading-relaxed text-white/40 md:text-xl">
-              Crafting{" "}
-              <span className="text-white/70">immersive web applications</span>{" "}
-              with cutting-edge technologies. From{" "}
-              <span className="text-accent-cyan/70">
-                interactive animations
-              </span>{" "}
-              to <span className="text-primary/70">scalable architectures</span>
-              .
+              Creating <span className="text-white/70">evocative imagery</span>{" "}
+              and cinematic narratives. From{" "}
+              <span className="text-accent-cyan/70">intimate portraits</span> to{" "}
+              <span className="text-primary/70">visual storytelling</span>.
             </p>
 
             {/* Decorative elements */}
             <div className="mt-12 flex items-center gap-8">
               <div className="flex items-center gap-3">
                 <div className="h-2 w-2 rounded-full bg-primary" />
-                <span className="text-sm text-white/30">Web Development</span>
+                <span className="text-sm text-white/30">Photography</span>
               </div>
               <div className="flex items-center gap-3">
                 <div className="h-2 w-2 rounded-full bg-accent-cyan" />
-                <span className="text-sm text-white/30">Creative Coding</span>
+                <span className="text-sm text-white/30">Cinematography</span>
               </div>
               <div className="flex items-center gap-3">
                 <div className="h-2 w-2 rounded-full bg-accent-pink" />
-                <span className="text-sm text-white/30">UI/UX Design</span>
+                <span className="text-sm text-white/30">Visual Narrative</span>
               </div>
             </div>
           </div>
@@ -379,27 +375,28 @@ export default function Overlay() {
             <h2 className="mb-8 text-5xl font-bold leading-[1.1] md:text-7xl lg:text-8xl">
               Bridging{" "}
               <span className="relative">
-                <span className="text-gradient-hover">design</span>
+                <span className="text-gradient-hover">light</span>
               </span>
               <br />
               <span className="text-white/90">&</span>{" "}
-              <span className="text-gradient-hover">engineering</span>
+              <span className="text-gradient-hover">emotion</span>
             </h2>
 
             <p className="ml-auto max-w-xl text-lg leading-relaxed text-white/40 md:text-xl">
-              Where <span className="text-white/70">aesthetic vision</span>{" "}
-              meets{" "}
-              <span className="text-accent-pink/70">technical precision</span>.
-              Creating seamless experiences that{" "}
-              <span className="text-white/70">captivate and perform</span>.
+              Where <span className="text-white/70">artistic vision</span> meets{" "}
+              <span className="text-accent-pink/70">
+                authentic storytelling
+              </span>
+              . Creating visual narratives that{" "}
+              <span className="text-white/70">resonate and inspire</span>.
             </p>
 
             {/* Philosophy pillars */}
             <div className="mt-12 grid grid-cols-3 gap-6 text-left">
               {[
-                { label: "Design", value: "Pixel Perfect" },
-                { label: "Code", value: "Clean & Scalable" },
-                { label: "Result", value: "Premium Quality" },
+                { label: "Composition", value: "Intentional Framing" },
+                { label: "Story", value: "Emotion & Narrative" },
+                { label: "Quality", value: "Cinematic Excellence" },
               ].map((item, i) => (
                 <div key={i} className="border-t border-white/10 pt-4">
                   <p className="text-xs text-white/30">{item.label}</p>
@@ -438,9 +435,9 @@ export default function Overlay() {
           </motion.span>
 
           <h2 className="mb-8 text-center text-4xl font-bold md:text-6xl">
-            Explore my{" "}
+            View My{" "}
             <span className="relative">
-              <span className="text-gradient">work</span>
+              <span className="text-gradient">Portfolio</span>
               <motion.span
                 className="absolute -bottom-2 left-0 h-[2px] w-full bg-gradient-to-r from-primary to-accent-cyan"
                 animate={{ scaleX: [0, 1, 0] }}

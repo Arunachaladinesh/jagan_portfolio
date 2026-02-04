@@ -1,20 +1,26 @@
 "use client";
 
 import { motion, useScroll, useTransform } from "framer-motion";
-import { useRef } from "react";
+import { useRef, useEffect } from "react";
+import { createMagneticEffect, prefersReducedMotion } from "@/lib/gsap";
 
 const socialLinks = [
-  { name: "GitHub", href: "#", icon: "github" },
+  { name: "Instagram", href: "#", icon: "instagram" },
+  { name: "Vimeo", href: "#", icon: "vimeo" },
   { name: "LinkedIn", href: "#", icon: "linkedin" },
   { name: "Twitter", href: "#", icon: "twitter" },
-  { name: "Dribbble", href: "#", icon: "dribbble" },
 ];
 
 const SocialIcon = ({ type }: { type: string }) => {
   const icons: Record<string, JSX.Element> = {
-    github: (
+    instagram: (
       <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
-        <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+      </svg>
+    ),
+    vimeo: (
+      <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M23.977 6.416c-.105 2.338-1.739 5.543-4.894 9.609-3.268 4.247-6.026 6.37-8.29 6.37-1.409 0-2.578-1.294-3.553-3.881L5.322 11.4C4.603 8.816 3.834 7.522 3.01 7.522c-.179 0-.806.378-1.881 1.132L0 7.197c1.185-1.044 2.351-2.084 3.501-3.128C5.08 2.701 6.266 1.984 7.055 1.91c1.867-.18 3.016 1.1 3.447 3.838.465 2.953.789 4.789.971 5.507.539 2.45 1.131 3.674 1.776 3.674.502 0 1.256-.796 2.265-2.385 1.004-1.589 1.54-2.797 1.612-3.628.144-1.371-.395-2.061-1.614-2.061-.574 0-1.167.121-1.777.391 1.186-3.868 3.434-5.757 6.762-5.637 2.473.06 3.628 1.664 3.493 4.797l-.013.01z" />
       </svg>
     ),
     linkedin: (
@@ -27,13 +33,49 @@ const SocialIcon = ({ type }: { type: string }) => {
         <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
       </svg>
     ),
-    dribbble: (
-      <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
-        <path d="M12 0c-6.628 0-12 5.373-12 12s5.372 12 12 12 12-5.373 12-12-5.372-12-12-12zm9.885 11.441c-2.575-.422-4.943-.445-7.103-.073-.244-.563-.497-1.125-.767-1.68 2.31-1 4.165-2.358 5.548-4.082 1.35 1.594 2.197 3.619 2.322 5.835zm-3.842-7.282c-1.205 1.554-2.868 2.783-4.986 3.68-1.016-1.861-2.178-3.676-3.488-5.438.779-.197 1.591-.314 2.431-.314 2.275 0 4.368.779 6.043 2.072zm-10.516-.993c1.331 1.742 2.511 3.538 3.537 5.381-2.43.715-5.331 1.082-8.684 1.105.692-2.835 2.601-5.193 5.147-6.486zm-5.44 8.834l.013-.256c3.849-.005 7.169-.448 9.95-1.322.233.475.456.952.67 1.432-3.38 1.057-6.165 3.222-8.337 6.48-1.432-1.719-2.296-3.927-2.296-6.334zm3.829 7.81c1.969-3.088 4.482-5.098 7.598-6.027.928 2.42 1.609 4.91 2.043 7.46-3.349 1.291-6.953.666-9.641-1.433zm11.586.43c-.438-2.353-1.08-4.653-1.92-6.897 1.876-.265 3.94-.196 6.199.196-.437 2.786-2.028 5.192-4.279 6.701z" />
-      </svg>
-    ),
   };
   return icons[type] || null;
+};
+
+// Magnetic social link with GSAP effect
+const MagneticSocialLink = ({
+  link,
+  index,
+}: {
+  link: { name: string; href: string; icon: string };
+  index: number;
+}) => {
+  const linkRef = useRef<HTMLAnchorElement>(null);
+
+  useEffect(() => {
+    if (!linkRef.current || prefersReducedMotion) return;
+    const cleanup = createMagneticEffect(linkRef.current, 0.3);
+    return cleanup;
+  }, []);
+
+  return (
+    <motion.a
+      ref={linkRef}
+      key={link.name}
+      href={link.href}
+      initial={{ opacity: 0, scale: 0.8 }}
+      whileInView={{ opacity: 1, scale: 1 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.4, delay: 0.1 * index }}
+      whileHover={{
+        borderColor: "rgba(139, 92, 246, 0.5)",
+        backgroundColor: "rgba(139, 92, 246, 0.1)",
+      }}
+      whileFocus={{
+        borderColor: "rgba(139, 92, 246, 0.5)",
+        backgroundColor: "rgba(139, 92, 246, 0.1)",
+      }}
+      className="flex h-12 w-12 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white/50 transition-colors hover:text-white focus:text-white"
+      aria-label={link.name}
+    >
+      <SocialIcon type={link.icon} />
+    </motion.a>
+  );
 };
 
 export default function Footer() {
@@ -86,7 +128,7 @@ export default function Footer() {
             transition={{ duration: 0.8 }}
             className="mb-4 text-xs tracking-[0.3em] text-white/30"
           >
-            HAVE A PROJECT IN MIND?
+            LOOKING TO CAPTURE YOUR STORY?
           </motion.p>
 
           <motion.h2
@@ -146,9 +188,9 @@ export default function Footer() {
               <span className="text-gradient">JAGAN</span>
             </h3>
             <p className="mb-6 max-w-md text-sm leading-relaxed text-white/40">
-              Creative Developer based in India, specializing in crafting
-              exceptional digital experiences through modern technologies and
-              thoughtful design.
+              Visual storyteller based in India, specializing in portrait
+              photography, short films, and cinematic narratives that capture
+              authentic moments and emotions.
             </p>
 
             {/* Status indicator */}
@@ -158,7 +200,7 @@ export default function Footer() {
                 <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-green-500"></span>
               </span>
               <span className="text-sm text-white/50">
-                Available for new projects
+                Accepting bookings & collaborations
               </span>
             </div>
           </motion.div>
@@ -174,7 +216,7 @@ export default function Footer() {
               NAVIGATION
             </h4>
             <ul className="space-y-4">
-              {["Home", "About", "Work", "Contact"].map((link, i) => (
+              {["Home", "About", "Gallery", "Contact"].map((link, i) => (
                 <motion.li
                   key={link}
                   initial={{ opacity: 0, x: -10 }}
@@ -206,23 +248,7 @@ export default function Footer() {
             </h4>
             <div className="flex flex-wrap gap-3">
               {socialLinks.map((link, i) => (
-                <motion.a
-                  key={link.name}
-                  href={link.href}
-                  initial={{ opacity: 0, scale: 0.8 }}
-                  whileInView={{ opacity: 1, scale: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.4, delay: 0.1 * i }}
-                  whileHover={{
-                    scale: 1.1,
-                    borderColor: "rgba(139, 92, 246, 0.5)",
-                    backgroundColor: "rgba(139, 92, 246, 0.1)",
-                  }}
-                  className="flex h-12 w-12 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white/50 transition-colors hover:text-white"
-                  aria-label={link.name}
-                >
-                  <SocialIcon type={link.icon} />
-                </motion.a>
+                <MagneticSocialLink key={link.name} link={link} index={i} />
               ))}
             </div>
           </motion.div>
@@ -245,7 +271,7 @@ export default function Footer() {
             >
               ❤️
             </motion.span>
-            <span>using Next.js & Framer Motion</span>
+            <span>and a lens</span>
           </div>
         </motion.div>
 
