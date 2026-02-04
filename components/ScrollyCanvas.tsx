@@ -270,10 +270,10 @@ export default function ScrollyCanvas() {
           )}
         </AnimatePresence>
 
-        {/* Canvas */}
+        {/* Canvas with subtle blur to mask low-res artifacts */}
         <motion.canvas
           ref={canvasRef}
-          className="h-full w-full"
+          className="h-full w-full filter blur-[0.5px]"
           initial={{ opacity: 0, scale: 1.1 }}
           animate={{
             opacity: isLoading ? 0 : 1,
@@ -282,13 +282,30 @@ export default function ScrollyCanvas() {
           transition={{ duration: 1, ease: [0.25, 0.4, 0.25, 1] }}
         />
 
+        {/* Cinematic Grain Overlay - Premium Texture */}
+        <div
+          className="pointer-events-none absolute inset-0 z-10 opacity-[0.03] mix-blend-overlay"
+          style={{
+            backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E")`,
+          }}
+        />
+
+        {/* Fine Mesh Pattern - Distraction from blocks */}
+        <div
+          className="pointer-events-none absolute inset-0 z-10 opacity-[0.02]"
+          style={{
+            backgroundImage: `radial-gradient(#ffffff 1px, transparent 1px)`,
+            backgroundSize: "24px 24px",
+          }}
+        />
+
         {/* Cinematic letterbox effect (optional premium touch) */}
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-[8%] bg-gradient-to-b from-[#0a0a0a] to-transparent" />
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[12%] bg-gradient-to-t from-[#0a0a0a] to-transparent" />
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-[15%] bg-gradient-to-b from-[#0a0a0a] to-transparent z-20" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[20%] bg-gradient-to-t from-[#0a0a0a] to-transparent z-20" />
 
         {/* Side vignette */}
-        <div className="pointer-events-none absolute inset-y-0 left-0 w-[15%] bg-gradient-to-r from-[#0a0a0a]/60 to-transparent" />
-        <div className="pointer-events-none absolute inset-y-0 right-0 w-[15%] bg-gradient-to-l from-[#0a0a0a]/60 to-transparent" />
+        <div className="pointer-events-none absolute inset-y-0 left-0 w-[20%] bg-gradient-to-r from-[#0a0a0a]/80 to-transparent z-20" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 w-[20%] bg-gradient-to-l from-[#0a0a0a]/80 to-transparent z-20" />
       </div>
     </div>
   );
